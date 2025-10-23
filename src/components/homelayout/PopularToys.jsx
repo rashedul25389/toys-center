@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useLoaderData } from 'react-router';
+import { useLoaderData } from 'react-router';
 import ToysCard from '../ToysCard';
 
 const PopularToys = () => {

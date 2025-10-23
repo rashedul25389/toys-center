@@ -1,4 +1,4 @@
-import React, { use, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import { FcGoogle } from 'react-icons/fc';
@@ -7,16 +7,20 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 const Login = () => {
     const [error, setError] = useState('');
     const [showPass, setShowPass] = useState(false);
-    const { signIn, googleLogin } = use(AuthContext);
+    const [emailValue, setEmailValue] = useState('');
+    const { signIn, googleLogin } = useContext(AuthContext);
+
     const location = useLocation();
     const navigate = useNavigate();
-    console.log(location);
+
     const handleLogin = (e) => {
         e.preventDefault();
         const form = e.target;
         const email = form.email.value;
         const password = form.password.value;
-        console.log({ email, password });
+
+        setEmailValue(email);
+
         signIn(email, password)
             .then((result) => {
                 const user = result.user;
@@ -34,7 +38,7 @@ const Login = () => {
         googleLogin()
             .then((result) => {
                 const user = result.user;
-                console.log(user);
+                console.log(user.photoURL);
                 navigate(`${location.state ? location.state : '/'}`);
             })
             .catch((error) => {
@@ -75,8 +79,13 @@ const Login = () => {
                                 {showPass ? <FaEyeSlash /> : <FaEye />}
                             </span>
                         </div>
-                        <div>
-                            <a className="link link-hover">Forgot password?</a>
+                        <div className="mt-2">
+                            <Link
+                                to="/auth/forget-password"
+                                state={{ email: emailValue }}
+                                className="link link-hover">
+                                Forgot password?
+                            </Link>
                         </div>
 
                         {error && (

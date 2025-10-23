@@ -7,6 +7,7 @@ import AuthLayout from '../layouts/AuthLayout';
 import Profile from '../pages/Profile';
 import PrivateRoute from '../provider/PrivateRoute';
 import ToyDetails from '../pages/ToysDetails';
+import ForgetPassword from '../components/ForgatePassword';
 
 const Router = createBrowserRouter([
     {
@@ -50,6 +51,7 @@ const Router = createBrowserRouter([
         children: [
             { path: 'login', element: <Login /> },
             { path: 'register', element: <Register /> },
+            { path: 'forget-password', element: <ForgetPassword />},
         ],
     },
 ]);

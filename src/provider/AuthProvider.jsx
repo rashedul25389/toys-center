@@ -9,12 +9,12 @@ import {
     updateProfile,
     GoogleAuthProvider,
     signInWithPopup,
+    sendPasswordResetEmail,
 } from 'firebase/auth';
 
 export const AuthContext = createContext();
 
 const auth = getAuth(app);
-
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
@@ -45,9 +45,14 @@ const AuthProvider = ({ children }) => {
         setLoading(true);
         return signOut(auth);
     };
+    const resetPassword = (email) => {
+        setLoading(true);
+        return sendPasswordResetEmail(auth, email);
+    };
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+            console.log('Current User:', currentUser); // <- এখানে চেক করো
             setUser(currentUser);
             setLoading(false);
         });
@@ -62,6 +67,7 @@ const AuthProvider = ({ children }) => {
         googleLogin,
         updateUser,
         logOut,
+        resetPassword,
         loading,
         setLoading,
     };

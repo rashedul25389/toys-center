@@ -70,17 +70,17 @@ const Navbar = () => {
                     <div className="flex justify-center items-center max-md:hidden">
                         {user && user.email}
                     </div>
-                    {user && (
+                    {user ? (
                         <div
                             className="tooltip tooltip-bottom"
-                            data-tip={user ? user.displayName : ''}>
+                            data-tip={user.displayName}>
                             <img
                                 className="w-12 h-12 rounded-full border"
-                                src={`${user ? user.photoURL : userIcon}`}
+                                src={user.photoURL ? user.photoURL : userIcon}
                                 alt="user"
                             />
                         </div>
-                    )}
+                    ) : null}
 
                     {user ? (
                         <button
