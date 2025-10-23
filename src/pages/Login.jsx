@@ -2,9 +2,11 @@ import React, { use, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import { FcGoogle } from 'react-icons/fc';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Login = () => {
     const [error, setError] = useState('');
+    const [showPass, setShowPass] = useState(false);
     const { signIn, googleLogin } = use(AuthContext);
     const location = useLocation();
     const navigate = useNavigate();
@@ -59,13 +61,20 @@ const Login = () => {
                         />
                         {/* passowrd  */}
                         <label className="label">Password</label>
-                        <input
-                            name="password"
-                            type="password"
-                            className="input"
-                            placeholder="Password"
-                            required
-                        />
+                        <div className="relative">
+                            <input
+                                name="password"
+                                type={showPass ? 'text' : 'password'}
+                                className="input w-full"
+                                placeholder="Password"
+                                required
+                            />
+                            <span
+                                onClick={() => setShowPass(!showPass)}
+                                className="absolute right-3 top-3 cursor-pointer text-gray-500 text-xl">
+                                {showPass ? <FaEyeSlash /> : <FaEye />}
+                            </span>
+                        </div>
                         <div>
                             <a className="link link-hover">Forgot password?</a>
                         </div>
@@ -83,7 +92,7 @@ const Login = () => {
                             <FcGoogle size={24} /> Login with Google
                         </button>
                         <p className="font-semibold text-center pt-5">
-                            Dont't Have An Account ?
+                            Dont't Have An Account ?{' '}
                             <Link
                                 className="text-secondary"
                                 to="/auth/register">

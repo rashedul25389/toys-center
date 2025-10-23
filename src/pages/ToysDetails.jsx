@@ -20,16 +20,18 @@ const ToyDetails = () => {
     };
 
     return (
-        <div className="max-w-4xl mx-auto my-10 p-5">
-            <div className="card lg:card-side bg-base-100 shadow-xl">
-                <figure className="w-full">
-                    <img
-                        src={toy.pictureURL}
-                        alt={toy.toyName}
-                        className="object-left-top object-scale-down bg-no-"
-                    />
-                </figure>
-                <div className="card-body">
+        <div className="max-w-4xl mx-auto my-10 p-5 bg-purple-200 rounded-xl">
+            <div className="card lg:card-side bg-base-100 shadow-xl rounded-xl overflow-hidden">
+                <div className=" flex justify-center items-center  p-5">
+                    <figure className="">
+                        <img
+                            src={toy.pictureURL}
+                            alt={toy.toyName}
+                            className="object-left-top object-scale-down bg-no-"
+                        />
+                    </figure>
+                </div>
+                <div className="card-body bg-green-100">
                     <h2 className="card-title text-3xl">{toy.toyName}</h2>
                     <p>
                         <strong>Seller:</strong> {toy.sellerName}

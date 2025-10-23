@@ -1,29 +1,47 @@
-import React, { use, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import { FcGoogle } from 'react-icons/fc';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Register = () => {
-    const { createUser, setUser, updateUser, googleLogin } = use(AuthContext);
+    const { createUser, setUser, updateUser, googleLogin } =
+        useContext(AuthContext);
     const [nameError, setNameError] = useState('');
+    const [passError, setPassError] = useState('');
+    const [showPass, setShowPass] = useState(false);
 
     const navigate = useNavigate();
 
     const handleRegister = (e) => {
         e.preventDefault();
-        console.log(e.target);
+        setNameError('');
+        setPassError('');
+
         const form = e.target;
         const name = form.name.value;
-        if (name.length < 5) {
-            setNameError('Name should be more then 5 character');
-            return;
-        } else {
-            setNameError('');
-        }
         const photo = form.photo.value;
         const email = form.email.value;
         const password = form.password.value;
+
+        if (name.length < 5) {
+            return setNameError('Name should be more than 5 characters');
+        }
+        if (password.length < 6) {
+            return setPassError('Password must be at least 6 characters long!');
+        }
+        if (!/[A-Z]/.test(password)) {
+            return setPassError(
+                'Password must contain at least 1 Uppercase letter!'
+            );
+        }
+        if (!/[a-z]/.test(password)) {
+            return setPassError(
+                'Password must contain at least 1 Lowercase letter!'
+            );
+        }
         console.log({ name, photo, email, password });
+
         createUser(email, password)
             .then((result) => {
                 const user = result.user;
@@ -43,10 +61,7 @@ const Register = () => {
                     });
             })
             .catch((error) => {
-                const errorCode = error.code;
-                const errorMessage = error.message;
-                alert(errorMessage, errorCode);
-                // ..
+                alert(error);
             });
     };
     const handleGoogleLogin = () => {
@@ -102,13 +117,23 @@ const Register = () => {
 
                         {/* password  */}
                         <label className="label">Password</label>
-                        <input
-                            name="password"
-                            type="password"
-                            className="input"
-                            placeholder="Password"
-                            required
-                        />
+                        <div className="relative">
+                            <input
+                                name="password"
+                                type={showPass ? 'text' : 'password'}
+                                className="input w-full"
+                                placeholder="Password"
+                                required
+                            />
+                            <span
+                                onClick={() => setShowPass(!showPass)}
+                                className="absolute right-3 top-3 cursor-pointer text-gray-500 text-xl">
+                                {showPass ? <FaEyeSlash /> : <FaEye />}
+                            </span>
+                        </div>
+                        {passError && (
+                            <p className="text-xs text-error">{passError}</p>
+                        )}
 
                         <button type="submit" className="btn btn-neutral mt-4">
                             Register

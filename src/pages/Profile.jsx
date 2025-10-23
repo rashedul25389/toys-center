@@ -5,7 +5,7 @@ const Profile = () => {
     const { user } = useContext(AuthContext);
 
     return (
-        <div className="max-w-3xl mx-auto bg-base-100 p-6 rounded-lg shadow my-15">
+        <div className="max-w-3xl mx-auto bg-purple-100 p-10 rounded-lg shadow-xl my-15">
             <h2 className="text-2xl font-semibold mb-4">My Profile</h2>
             {user ? (
                 <div className="flex items-center gap-6">
