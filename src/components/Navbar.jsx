@@ -12,7 +12,6 @@ const Navbar = () => {
             .catch((err) => console.log(err));
     };
 
-
     return (
         <div className="bg-base-100 shadow-sm">
             <div className="navbar max-w-7xl mx-auto px-4">
@@ -48,7 +47,7 @@ const Navbar = () => {
                             </li>
                         </ul>
                     </div>
-                                        <div className="max-w-30">
+                    <div className="max-w-30">
                         <NavLink to="/">
                             <img src={Logo} alt="Toy Center" />
                         </NavLink>
@@ -58,14 +57,10 @@ const Navbar = () => {
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal gap-4">
                         <li>
-                            <NavLink to="/">
-                                Home
-                            </NavLink>
+                            <NavLink to="/">Home</NavLink>
                         </li>
                         <li>
-                            <NavLink to="/profile">
-                                My Profile
-                            </NavLink>
+                            <NavLink to="/profile">My Profile</NavLink>
                         </li>
                     </ul>
                 </div>

@@ -6,7 +6,7 @@ import Register from '../pages/Register';
 import AuthLayout from '../layouts/AuthLayout';
 import Profile from '../pages/Profile';
 import PrivateRoute from '../provider/PrivateRoute';
-import AllToys from '../pages/AllToys';
+import ToyDetails from '../pages/ToysDetails';
 
 const Router = createBrowserRouter([
     {
@@ -19,9 +19,19 @@ const Router = createBrowserRouter([
                 loader: () => fetch('/toys.json'),
             },
             {
-                index: '/all-toys',
-                element: <AllToys />,
-                loader: () => fetch('/toys.json'),
+                path: '/toy/:toyId',
+                element: (
+                    <PrivateRoute>
+                        <ToyDetails />
+                    </PrivateRoute>
+                ),
+                loader: async ({ params }) => {
+                    const res = await fetch('/toys.json');
+                    const toys = await res.json();
+                    return toys.find(
+                        (toy) => toy.toyId === parseInt(params.toyId)
+                    );
+                },
             },
             {
                 path: 'profile',

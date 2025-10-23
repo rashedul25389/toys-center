@@ -1,4 +1,5 @@
 import React from 'react';
+import { NavLink } from 'react-router';
 
 const ToysCard = ({ toys }) => {
     return (
@@ -7,7 +8,7 @@ const ToysCard = ({ toys }) => {
                 <img
                     src={toys.pictureURL} // thumbnail
                     alt={toys.toyName}
-                    className="rounded-xl w-full object-fill  md:max-h-[380px]"
+                    className="rounded-xl w-full object-fill  md:max-h-[360px]"
                 />
             </figure>
             <div className="p-5">
@@ -21,7 +22,7 @@ const ToysCard = ({ toys }) => {
                 <div className="card-actions justify-between items-center">
                     <p className="font-bold text-lg">${toys.price}</p>
                     <button className="btn btn-secondary btn-sm">
-                        View More
+                        <NavLink to={`/toy/${toys.toyId}`}>View More</NavLink>
                     </button>
                 </div>
             </div>
