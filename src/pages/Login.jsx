@@ -83,7 +83,7 @@ const Login = () => {
                             <FcGoogle size={24} /> Login with Google
                         </button>
                         <p className="font-semibold text-center pt-5">
-                            Dont’t Have An Account ?{' '}
+                            Dont't Have An Account ?
                             <Link
                                 className="text-secondary"
                                 to="/auth/register">

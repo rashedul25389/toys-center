@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { Link, NavLink } from 'react-router';
+import userIcon from '../assets/user.png';
 import Logo from '../assets/kids-logo-o.png';
 import { AuthContext } from '../provider/AuthProvider';
 
@@ -69,15 +70,17 @@ const Navbar = () => {
                     <div className="flex justify-center items-center max-md:hidden">
                         {user && user.email}
                     </div>
-                    <div
-                        className="tooltip tooltip-bottom"
-                        data-tip={user ? user.displayName : ''}>
-                        <img
-                            className="w-12 h-12 rounded-full border"
-                            src={user && user.photoURL ? user.photoURL : ''}
-                            alt="user"
-                        />
-                    </div>
+                    {user && (
+                        <div
+                            className="tooltip tooltip-bottom"
+                            data-tip={user ? user.displayName : ''}>
+                            <img
+                                className="w-12 h-12 rounded-full border"
+                                src={`${user ? user.photoURL : userIcon}`}
+                                alt="user"
+                            />
+                        </div>
+                    )}
 
                     {user ? (
                         <button

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useLoaderData } from 'react-router-dom';
 
 const ToyDetails = () => {
     const toy = useLoaderData();
     const [success, setSuccess] = useState('');
+    const navigate = useNavigate();
 
     const handleTryNow = (e) => {
         e.preventDefault();
@@ -13,14 +15,18 @@ const ToyDetails = () => {
         e.target.reset();
     };
 
+    const handleGoBack = () => {
+        navigate('/');
+    };
+
     return (
         <div className="max-w-4xl mx-auto my-10 p-5">
             <div className="card lg:card-side bg-base-100 shadow-xl">
-                <figure>
+                <figure className="w-full">
                     <img
                         src={toy.pictureURL}
                         alt={toy.toyName}
-                        className="object-cover "
+                        className="object-left-top object-scale-down bg-no-"
                     />
                 </figure>
                 <div className="card-body">
@@ -30,6 +36,9 @@ const ToyDetails = () => {
                     </p>
                     <p>
                         <strong>Email:</strong> {toy.sellerEmail}
+                    </p>
+                    <p>
+                        <strong>Sub Category:</strong> {toy.subCategory}
                     </p>
                     <p>
                         <strong>Rating:</strong> {toy.rating} ⭐
@@ -72,6 +81,11 @@ const ToyDetails = () => {
                         </p>
                     )}
                 </div>
+            </div>
+            <div className="mt-5 flex justify-center items-center">
+                <button onClick={handleGoBack} className="btn btn-secondary">
+                    Go Back to Home
+                </button>
             </div>
         </div>
     );
