@@ -10,9 +10,8 @@
     --color-secondary: #d72050;
     --color-base-200: #f3f3f3;
     --color-base-300: #e7e7e7;
-    --color-accent: #706f6f;     
+    --color-accent: #706f6f;
 }
-
-a.active {
+.menu a.active {
     @apply bg-base-300;
 }
