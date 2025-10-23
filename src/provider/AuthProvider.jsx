@@ -38,7 +38,15 @@ const AuthProvider = ({ children }) => {
 
     const updateUser = (updatedData) => {
         setLoading(true);
-        return updateProfile(auth.currentUser, updatedData);
+        return updateProfile(auth.currentUser, updatedData)
+            .then(() => {
+                // Update context user after Firebase update
+                setUser((prevUser) => ({
+                    ...prevUser,
+                    ...updatedData,
+                }));
+            })
+            .finally(() => setLoading(false));
     };
 
     const logOut = () => {

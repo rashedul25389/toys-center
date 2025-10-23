@@ -67,20 +67,17 @@ const Navbar = () => {
                 </div>
 
                 <div className="navbar-end flex items-center gap-4">
-                    <div className="flex justify-center items-center max-md:hidden">
-                        {user && user.email}
-                    </div>
-                    {user ? (
+                    {user && (
                         <div
                             className="tooltip tooltip-bottom"
-                            data-tip={user.displayName}>
+                            data-tip={user.displayName || 'User'}>
                             <img
                                 className="w-12 h-12 rounded-full border"
-                                src={user.photoURL ? user.photoURL : userIcon}
-                                alt="user"
+                                src={user?.photoURL || userIcon}
+                                alt={user.displayName || 'User'}
                             />
                         </div>
-                    ) : null}
+                    )}
 
                     {user ? (
                         <button
