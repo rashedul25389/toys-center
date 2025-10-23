@@ -12,6 +12,12 @@
     --color-base-300: #e7e7e7;
     --color-accent: #706f6f;
 }
+
+.menu a {
+    display: block;
+    font-weight: 600;
+}
 .menu a.active {
-    @apply bg-base-300;
+    background: linear-gradient(to bottom, #632ee3, #9f62f2);
+    color: white;
 }

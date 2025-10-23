@@ -11,7 +11,7 @@ const HomeLayout = () => {
                     <Navbar></Navbar>
                 </nav>
             </header>
-            <main className="w-11/12 mx-auto my-3">
+            <main className="">
                 <section className="main">
                     <Outlet></Outlet>
                 </section>
