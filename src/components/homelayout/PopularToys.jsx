@@ -12,7 +12,7 @@ const PopularToys = () => {
     return (
         <div className="max-w-7xl mx-auto my-20">
             <h2 className="text-4xl font-bold mb-6 text-center">
-                Popular Toys
+                {showAll ? 'All Toys' : 'Popular Toys'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {toysToShow.map((toys) => (
@@ -23,7 +23,7 @@ const PopularToys = () => {
                 {!showAll && (
                     <button
                         onClick={() => setShowAll(true)}
-                        className="btn btn-secondary btn-lg">
+                        className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary btn-lg">
                         View All Toys
                     </button>
                 )}

@@ -12,9 +12,7 @@ const HomeLayout = () => {
                 </nav>
             </header>
             <main className="">
-                <section className="main">
-                    <Outlet></Outlet>
-                </section>
+                <Outlet></Outlet>
             </main>
             <footer>
                 <Footer></Footer>

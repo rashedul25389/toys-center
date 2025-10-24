@@ -1,8 +1,8 @@
 import React, { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { AuthContext } from '../provider/AuthProvider';
 import { FcGoogle } from 'react-icons/fc';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { AuthContext } from '../provider/AuthContext';
 
 const Login = () => {
     const [error, setError] = useState('');
@@ -25,90 +25,82 @@ const Login = () => {
             .then((result) => {
                 const user = result.user;
                 console.log(user);
-                navigate(`${location.state ? location.state : '/'}`);
+                navigate(location.state ? location.state : '/');
             })
             .catch((error) => {
-                const errorCode = error.code;
-                setError(errorCode);
+                setError(error.code);
             });
     };
 
-    const handleGoogleLogin = () => {
+    const handleGoogleLogin = async () => {
         setError('');
-        googleLogin()
-            .then((result) => {
-                const user = result.user;
-                console.log(user.photoURL);
-                navigate(`${location.state ? location.state : '/'}`);
-            })
-            .catch((error) => {
-                const errorCode = error.code;
-                setError(errorCode);
-            });
+        const loggedInUser = await googleLogin();
+        if (loggedInUser) {
+            navigate(location.state ? location.state : '/');
+        }
     };
+
     return (
-        <div className="flex justify-center min-h-screen items-center">
-            <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
+        <div className="flex justify-center flex-1 items-center my-5">
+            <div className="card bg-base-100 w-full max-w-sm shadow-2xl pt-5">
                 <h2 className="font-semibold text-2xl text-center">
-                    Login your account
+                    Login to your account
                 </h2>
                 <form onSubmit={handleLogin} className="card-body">
-                    <fieldset className="fieldset">
-                        {/* email  */}
-                        <label className="label">Email</label>
+                    <label className="label">Email</label>
+                    <input
+                        name="email"
+                        type="email"
+                        className="input"
+                        placeholder="Email"
+                        required
+                    />
+
+                    <label className="label">Password</label>
+                    <div className="relative">
                         <input
-                            name="email"
-                            type="email"
-                            className="input"
-                            placeholder="Email"
+                            name="password"
+                            type={showPass ? 'text' : 'password'}
+                            className="input w-full"
+                            placeholder="Password"
                             required
                         />
-                        {/* passowrd  */}
-                        <label className="label">Password</label>
-                        <div className="relative">
-                            <input
-                                name="password"
-                                type={showPass ? 'text' : 'password'}
-                                className="input w-full"
-                                placeholder="Password"
-                                required
-                            />
-                            <span
-                                onClick={() => setShowPass(!showPass)}
-                                className="absolute right-3 top-3 cursor-pointer text-gray-500 text-xl">
-                                {showPass ? <FaEyeSlash /> : <FaEye />}
-                            </span>
-                        </div>
-                        <div className="mt-2">
-                            <Link
-                                to="/auth/forget-password"
-                                state={{ email: emailValue }}
-                                className="link link-hover">
-                                Forgot password?
-                            </Link>
-                        </div>
+                        <span
+                            onClick={() => setShowPass(!showPass)}
+                            className="absolute right-3 top-3 cursor-pointer text-gray-500 text-xl">
+                            {showPass ? <FaEyeSlash /> : <FaEye />}
+                        </span>
+                    </div>
 
-                        {error && (
-                            <p className="text-red-400 text-xs">{error}</p>
-                        )}
+                    <div className="mt-2">
+                        <Link
+                            to="/auth/forget-password"
+                            state={{ email: emailValue }}
+                            className="link link-hover">
+                            Forgot password?
+                        </Link>
+                    </div>
 
-                        <button type="submit" className="btn btn-neutral mt-4">
-                            Login
-                        </button>
-                        <button
-                            onClick={handleGoogleLogin}
-                            className="btn btn-secondary btn-outline w-full">
-                            <FcGoogle size={24} /> Login with Google
-                        </button>
-                        <p className="font-semibold text-center pt-5">
-                            Dont't Have An Account ?{' '}
-                            <Link
-                                className="text-secondary"
-                                to="/auth/register">
-                                Register
-                            </Link>
-                        </p>
-                    </fieldset>
+                    {error && <p className="text-red-400 text-xs">{error}</p>}
+
+                    <button
+                        type="submit"
+                        className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary mt-4 w-full">
+                        Login
+                    </button>
+                    <button
+                        type="button"
+                        onClick={handleGoogleLogin}
+                        className="btn btn-secondary btn-outline mt-2 w-full">
+                        <FcGoogle size={24} /> Login with Google
+                    </button>
+
+                    <p className="text-center pt-5">
+                        Don't have an account?{' '}
+                        <Link className="text-secondary" to="/auth/register">
+                            Register
+                        </Link>
+                    </p>
                 </form>
             </div>
         </div>

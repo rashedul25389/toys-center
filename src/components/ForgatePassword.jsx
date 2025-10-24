@@ -1,13 +1,12 @@
 import React, { useContext, useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { AuthContext } from '../provider/AuthProvider';
+import { AuthContext } from '../provider/AuthContext';
 
 const ForgetPassword = () => {
     const { resetPassword } = useContext(AuthContext);
     const location = useLocation();
     const navigate = useNavigate();
 
-    // Login থেকে আসা email auto-fill
     const [email, setEmail] = useState('');
 
     useEffect(() => {

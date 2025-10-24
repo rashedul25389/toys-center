@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import app from '../firebase/firebase.config';
 import {
     createUserWithEmailAndPassword,
@@ -11,8 +11,8 @@ import {
     signInWithPopup,
     sendPasswordResetEmail,
 } from 'firebase/auth';
+import { AuthContext } from './AuthContext';
 
-export const AuthContext = createContext();
 
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
@@ -31,20 +31,29 @@ const AuthProvider = ({ children }) => {
         return signInWithEmailAndPassword(auth, email, password);
     };
 
-    const googleLogin = () => {
+    const googleLogin = async () => {
         setLoading(true);
-        return signInWithPopup(auth, googleProvider);
+        try {
+            const result = await signInWithPopup(auth, googleProvider);
+            setUser(result.user);
+            return result.user;
+        } catch (error) {
+            if (error.code === 'auth/popup-closed-by-user') {
+                console.log('User closed Google login popup');
+            } else {
+                console.error('Google login error:', error);
+            }
+            return null; // Cancel হলে user state আগের মতো থাকবে
+        } finally {
+            setLoading(false);
+        }
     };
 
     const updateUser = (updatedData) => {
         setLoading(true);
         return updateProfile(auth.currentUser, updatedData)
             .then(() => {
-                // Update context user after Firebase update
-                setUser((prevUser) => ({
-                    ...prevUser,
-                    ...updatedData,
-                }));
+                setUser((prevUser) => ({ ...prevUser, ...updatedData }));
             })
             .finally(() => setLoading(false));
     };
@@ -53,6 +62,7 @@ const AuthProvider = ({ children }) => {
         setLoading(true);
         return signOut(auth);
     };
+
     const resetPassword = (email) => {
         setLoading(true);
         return sendPasswordResetEmail(auth, email);
@@ -60,7 +70,6 @@ const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            console.log('Current User:', currentUser); // <- এখানে চেক করো
             setUser(currentUser);
             setLoading(false);
         });

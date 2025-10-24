@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { Link, NavLink } from 'react-router';
 import userIcon from '../assets/user.png';
 import Logo from '../assets/kids-logo-o.png';
-import { AuthContext } from '../provider/AuthProvider';
+import { AuthContext } from '../provider/AuthContext';
 
 const Navbar = () => {
     const { user, logOut } = useContext(AuthContext);
@@ -14,7 +14,7 @@ const Navbar = () => {
     };
 
     return (
-        <div className="bg-base-100 shadow-sm">
+        <div className="bg-base-100 shadow-sm shadow-[#9f62f2]">
             <div className="navbar max-w-7xl mx-auto px-4">
                 <div className="navbar-start">
                     <div className="dropdown">
@@ -74,7 +74,7 @@ const Navbar = () => {
                             <img
                                 className="w-12 h-12 rounded-full border"
                                 src={user?.photoURL || userIcon}
-                                alt={user.displayName || 'User'}
+                                alt="user"
                             />
                         </div>
                     )}
@@ -82,11 +82,13 @@ const Navbar = () => {
                     {user ? (
                         <button
                             onClick={handleLogOut}
-                            className="btn btn-primary px-6">
+                            className="btn px-6 bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary">
                             LogOut
                         </button>
                     ) : (
-                        <Link to="/auth/login" className="btn btn-primary px-6">
+                        <Link
+                            to="/auth/login"
+                            className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary px-6">
                             Login
                         </Link>
                     )}

@@ -1,5 +1,5 @@
 import React, { useContext, useState, useEffect } from 'react';
-import { AuthContext } from '../provider/AuthProvider';
+import { AuthContext } from '../provider/AuthContext';
 
 const Profile = () => {
     const { user, updateUser } = useContext(AuthContext);
@@ -31,12 +31,11 @@ const Profile = () => {
     };
 
     return (
-        <div className="max-w-3xl mx-auto bg-purple-100 p-10 rounded-lg shadow-xl my-10">
+        <div className="max-w-3xl mx-auto bg-linear-to-b from-[#9ffef9] to-[#b49ef9] p-10 rounded-lg shadow-xl my-10">
             <h2 className="text-2xl font-semibold mb-6">My Profile</h2>
 
             {user ? (
                 <>
-                    {/**** Current Info ****/}
                     <div className="flex items-center gap-6 mb-6">
                         <img
                             src={user.photoURL || '/default-user.png'}
@@ -54,7 +53,6 @@ const Profile = () => {
                         </div>
                     </div>
 
-                    {/*****  Edit Form ******/}
                     <form
                         onSubmit={handleSubmit}
                         className="flex flex-col gap-4">
@@ -86,7 +84,7 @@ const Profile = () => {
 
                         <button
                             type="submit"
-                            className="btn btn-primary mt-2"
+                            className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary mt-2"
                             disabled={loading}>
                             {loading ? 'Saving...' : 'Save Changes'}
                         </button>

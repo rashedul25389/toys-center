@@ -1,16 +1,43 @@
-# React + Vite
+## Project Name
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Toys Center
 
-Currently, two official plugins are available:
+## Project Purpose
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project is A vibrant and playful online marketplace for kids' toys, encouraging families to discover and support local toy sellers. Users can log in, browse toys, view detailed info, and leave feedback or ratings for toys they want to buy for their kids.
 
-## React Compiler
+## Live URL
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Live Site:
 
-## Expanding the ESLint configuration
+## Key Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+⭐ User Login & Registration (Email + Google Auth)
+⭐ Private Routes for Secured Pages
+⭐ Add, Update profile
+⭐ Toy Listings with Search
+⭐ Dynamic Toy Details Page
+⭐ User Dashboard: "My Profile" Page
+⭐ Real-time Authentication Status
+⭐ Responsive UI for Mobile, Tablet & Desktop
+⭐ Toast Alerts Notifications
+⭐ 404 Error Page
+⭐ Environment Variable Protected Firebase Config
+
+## NPM Packages Used
+
+⭐ react-router
+⭐ react-router-dom Routing
+⭐ firebase Authentication
+⭐ fetch Data call (API)
+⭐ Toast Alerts
+⭐ react-icons Icons
+⭐ tailwindcss UI Styling
+⭐ daisyui Ready-made Components
+⭐ swiper Slider
+
+## Tech Summary
+
+⭐ Frontend: React, Tailwind, DaisyUI
+⭐ Auth: Firebase
+⭐ Deployment: Firebase Hosting

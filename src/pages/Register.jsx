@@ -1,8 +1,8 @@
 import React, { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { AuthContext } from '../provider/AuthProvider';
 import { FcGoogle } from 'react-icons/fc';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { AuthContext } from '../provider/AuthContext';
 
 const Register = () => {
     const { createUser, setUser, updateUser, googleLogin } =
@@ -74,8 +74,8 @@ const Register = () => {
             .catch((error) => console.log(error));
     };
     return (
-        <div className="flex justify-center min-h-screen items-center">
-            <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
+        <div className="flex justify-center flex-1 items-center my-5">
+            <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl pt-5">
                 <h2 className="font-semibold text-2xl text-center">
                     Register your account
                 </h2>
@@ -135,7 +135,9 @@ const Register = () => {
                             <p className="text-xs text-error">{passError}</p>
                         )}
 
-                        <button type="submit" className="btn btn-neutral mt-4">
+                        <button
+                            type="submit"
+                            className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary mt-4">
                             Register
                         </button>
                         <button

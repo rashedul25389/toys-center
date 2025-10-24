@@ -51,7 +51,7 @@ const Router = createBrowserRouter([
         children: [
             { path: 'login', element: <Login /> },
             { path: 'register', element: <Register /> },
-            { path: 'forget-password', element: <ForgetPassword />},
+            { path: 'forget-password', element: <ForgetPassword /> },
         ],
     },
 ]);

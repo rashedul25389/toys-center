@@ -1,22 +1,21 @@
-import React, { use } from 'react';
-import { AuthContext } from './AuthProvider';
+import React, { useContext } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import Loading from '../pages/Loading';
+import { AuthContext } from './AuthContext';
 
 const PrivateRoute = ({ children }) => {
-    const { user, loading } = use(AuthContext);
-    //   console.log(user);
+    const { user, loading } = useContext(AuthContext);
     const location = useLocation();
-    console.log(location);
 
     if (loading) {
-        return <Loading></Loading>;
+        return <Loading />;
     }
 
-    if (user && user?.email) {
+    if (user && user.email) {
         return children;
     }
-    return <Navigate state={location.pathname} to="/auth/login"></Navigate>;
+
+    return <Navigate state={location.pathname} to="/auth/login" />;
 };
 
 export default PrivateRoute;
