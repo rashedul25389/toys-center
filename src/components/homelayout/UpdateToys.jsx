@@ -33,9 +33,9 @@ const UpdateToys = () => {
 
     return (
         <div
-            className="relative flex items-center justify-center h-[600px] bg-cover bg-center"
+            className="relative flex items-center justify-center h-[600px] bg-cover bg-center mt-20"
             style={{ backgroundImage: `url(${SliderSix})` }}>
-            <div className="absolute inset-0 bg-black/80"></div>
+            <div className="absolute inset-0 bg-black/40"></div>
 
             <div className="relative w-full max-w-lg p-6 md:p-10 text-center rounded-lg shadow-2xl bg-black/80 z-10">
                 <h2 className="text-white text-xl md:text-2xl font-sans font-bold uppercase tracking-wider mb-6">
