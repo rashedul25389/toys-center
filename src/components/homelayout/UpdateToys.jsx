@@ -2,41 +2,59 @@ import React, { useState, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import SliderSix from '../../assets/s-6.webp';
 import { AuthContext } from '../../provider/AuthContext';
+import toast, { Toaster } from 'react-hot-toast';
 
 const UpdateToys = () => {
     const { user } = useContext(AuthContext);
     const [email, setEmail] = useState('');
     const [loading, setLoading] = useState(false);
-    const [message, setMessage] = useState('');
     const navigate = useNavigate();
-    const location = useLocation(); // current page
+    const location = useLocation();
 
     const handleSubmit = (e) => {
         e.preventDefault();
 
         if (!user) {
-            // Safe redirect to login with current location
-            navigate('/auth/login', { state: { from: location.pathname } });
+            toast.error('❌ Please login first to subscribe!', {
+                duration: 3000,
+            });
+            setTimeout(() => {
+                navigate('/auth/login', { state: { from: location.pathname } });
+            }, 500);
             return;
         }
 
         setLoading(true);
-        setMessage('');
 
         setTimeout(() => {
-            setMessage('🎉 Successfully subscribed to toy updates!');
-            setEmail('');
             setLoading(false);
-            setTimeout(() => setMessage(''), 4000);
+            setEmail('');
+            toast.success('🎉 Successfully subscribed to toy updates!', {
+                duration: 3000,
+            });
         }, 1200);
     };
 
     return (
         <div
-            className="relative flex items-center justify-center h-[600px] bg-cover bg-center mt-20"
+            className="relative flex flex-col items-center justify-center min-h-screen bg-cover bg-center"
             style={{ backgroundImage: `url(${SliderSix})` }}>
-            <div className="absolute inset-0 bg-black/40"></div>
 
+            <Toaster
+                position="top-center"
+                reverseOrder={false}
+                toastOptions={{
+                    success: {
+                        style: { background: 'green', color: 'white' },
+                    },
+                    error: {
+                        style: { background: 'red', color: 'white' },
+                    },
+                }}
+            />
+
+
+            <div className="absolute inset-0 bg-black/40"></div>
             <div className="relative w-full max-w-lg p-6 md:p-10 text-center rounded-lg shadow-2xl bg-black/80 z-10">
                 <h2 className="text-white text-xl md:text-2xl font-sans font-bold uppercase tracking-wider mb-6">
                     SUBSCRIBE TO GET THE LATEST TOYS UPDATES
@@ -58,21 +76,16 @@ const UpdateToys = () => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full max-w-sm h-12 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-md transition disabled:bg-gray-500 disabled:cursor-not-allowed shadow-lg transform hover:scale-[1.01]">
+                        className={`w-full max-w-sm h-12 text-white font-semibold rounded-md transition shadow-lg transform hover:scale-[1.01]
+                            ${
+                                loading
+                                    ? 'bg-gray-500 cursor-not-allowed'
+                                    : 'bg-orange-500 hover:bg-orange-600'
+                            }
+                        `}>
                         {loading ? 'Subscribing...' : 'Submit'}
                     </button>
                 </form>
-
-                {message && (
-                    <p
-                        className={`mt-4 font-semibold ${
-                            message.includes('🎉')
-                                ? 'text-green-400'
-                                : 'text-red-400'
-                        }`}>
-                        {message}
-                    </p>
-                )}
             </div>
         </div>
     );

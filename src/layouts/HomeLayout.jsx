@@ -1,21 +1,24 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
-import { Outlet } from 'react-router';
 import Footer from '../components/Footer';
+import { Outlet, useNavigation } from 'react-router';
+import Loading from '../pages/Loading';
 
 const HomeLayout = () => {
+    const navigation = useNavigation();
+
     return (
-        <div>
-            <header>
-                <nav className="">
-                    <Navbar></Navbar>
-                </nav>
+        <div className="flex flex-col min-h-screen">
+            <header className="sticky top-0 z-50 h-auto">
+                <Navbar />
             </header>
-            <main className="">
-                <Outlet></Outlet>
+
+            <main className="flex-1">
+                {navigation.state === 'loading' ? <Loading /> : <Outlet />}
             </main>
+
             <footer>
-                <Footer></Footer>
+                <Footer />
             </footer>
         </div>
     );

@@ -1,13 +1,26 @@
 import React, { useState } from 'react';
 import { useLoaderData } from 'react-router';
 import ToysCard from '../ToysCard';
+import toast from 'react-hot-toast';
 
 const PopularToys = () => {
     const allToys = useLoaderData();
     const [showAll, setShowAll] = useState(false);
-    const toysToShow = showAll
-        ? allToys
-        : allToys.sort((a, b) => b.rating - a.rating).slice(0, 6);
+
+    let toysToShow = [];
+    try {
+        toysToShow = showAll
+            ? allToys
+            : allToys.sort((a, b) => b.rating - a.rating).slice(0, 6);
+    } catch (error) {
+        console.log(error);
+        toast.error('Failed to load toys data!');
+    }
+
+    const handleShowAll = () => {
+        setShowAll(true);
+        toast.success('Showing all toys now!');
+    };
 
     return (
         <div className="max-w-7xl mx-auto my-20">
@@ -22,7 +35,7 @@ const PopularToys = () => {
             <div className="text-center mt-10">
                 {!showAll && (
                     <button
-                        onClick={() => setShowAll(true)}
+                        onClick={handleShowAll}
                         className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary btn-lg">
                         View All Toys
                     </button>

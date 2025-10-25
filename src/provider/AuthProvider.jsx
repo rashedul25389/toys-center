@@ -13,7 +13,6 @@ import {
 } from 'firebase/auth';
 import { AuthContext } from './AuthContext';
 
-
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 

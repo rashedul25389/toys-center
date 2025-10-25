@@ -1,22 +1,23 @@
 import React, { useContext, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { FcGoogle } from 'react-icons/fc';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { AuthContext } from '../provider/AuthContext';
+import toast, { Toaster } from 'react-hot-toast';
+import { Helmet } from 'react-helmet-async';
 
 const Register = () => {
     const { createUser, setUser, updateUser, googleLogin } =
         useContext(AuthContext);
-    const [nameError, setNameError] = useState('');
-    const [passError, setPassError] = useState('');
     const [showPass, setShowPass] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
-
-    const handleRegister = (e) => {
+    const location = useLocation();
+    const from = location.state?.from || '/';
+    const handleRegister = async (e) => {
         e.preventDefault();
-        setNameError('');
-        setPassError('');
+        setLoading(true);
 
         const form = e.target;
         const name = form.name.value;
@@ -25,99 +26,100 @@ const Register = () => {
         const password = form.password.value;
 
         if (name.length < 5) {
-            return setNameError('Name should be more than 5 characters');
+            toast.error('❌ Name should be more than 5 characters');
+            setLoading(false);
+            return;
         }
         if (password.length < 6) {
-            return setPassError('Password must be at least 6 characters long!');
+            toast.error('❌ Password must be at least 6 characters long!');
+            setLoading(false);
+            return;
         }
         if (!/[A-Z]/.test(password)) {
-            return setPassError(
-                'Password must contain at least 1 Uppercase letter!'
+            toast.error(
+                '❌ Password must contain at least 1 uppercase letter!'
             );
+            setLoading(false);
+            return;
         }
         if (!/[a-z]/.test(password)) {
-            return setPassError(
-                'Password must contain at least 1 Lowercase letter!'
+            toast.error(
+                '❌ Password must contain at least 1 lowercase letter!'
             );
+            setLoading(false);
+            return;
         }
-        console.log({ name, photo, email, password });
 
-        createUser(email, password)
-            .then((result) => {
-                const user = result.user;
-                // console.log(user);
-                updateUser({ displayName: name, photoURL: photo })
-                    .then(() => {
-                        setUser({
-                            ...user,
-                            displayName: name,
-                            photoURL: photo,
-                        });
-                        navigate('/');
-                    })
-                    .catch((error) => {
-                        console.log(error);
-                        setUser(user);
-                    });
-            })
-            .catch((error) => {
-                alert(error);
-            });
+        try {
+            const result = await createUser(email, password);
+            const user = result.user;
+
+            await updateUser({ displayName: name, photoURL: photo });
+            setUser({ ...user, displayName: name, photoURL: photo });
+
+            toast.success('🎉 Registration successful!');
+            navigate(from, { replace: true });
+        } catch (err) {
+            toast.error('❌ Registration failed! ' + err.message);
+        } finally {
+            setLoading(false);
+        }
     };
-    const handleGoogleLogin = () => {
-        googleLogin()
-            .then((result) => {
-                const user = result.user;
-                setUser(user);
-                navigate('/');
-            })
-            .catch((error) => console.log(error));
+
+    const handleGoogleLogin = async () => {
+        setLoading(true);
+        try {
+            const result = await googleLogin();
+            if (result) {
+                setUser(result);
+                toast.success('🎉 Logged in with Google!');
+                navigate(from, { replace: true });
+            }
+        } catch (err) {
+            toast.error('❌ Google login failed! ' + err.message);
+        } finally {
+            setLoading(false);
+        }
     };
+
     return (
         <div className="flex justify-center flex-1 items-center my-5">
+            <Toaster position="top-center" reverseOrder={false} />
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl pt-5">
                 <h2 className="font-semibold text-2xl text-center">
                     Register your account
                 </h2>
                 <form onSubmit={handleRegister} className="card-body">
                     <fieldset className="fieldset">
-                        {/* Name  */}
                         <label className="label">Name</label>
                         <input
                             name="name"
                             type="text"
-                            className="input"
+                            className="input w-full"
                             placeholder="Name"
                             required
                         />
 
-                        {nameError && (
-                            <p className="text-xs text-error">{nameError}</p>
-                        )}
-
-                        {/* Photo URl  */}
-                        <label className="label">Photo URl </label>
+                        <label className="label">Photo URL</label>
                         <input
                             name="photo"
                             type="text"
-                            className="input"
-                            placeholder="Photo URl"
+                            className="input w-full"
+                            placeholder="Photo URL"
                             required
                         />
 
-                        {/* email  */}
                         <label className="label">Email</label>
                         <input
                             name="email"
                             type="email"
-                            className="input"
+                            className="input w-full"
                             placeholder="Email"
                             required
                         />
 
-                        {/* password  */}
                         <label className="label">Password</label>
-                        <div className="relative">
+                        <div className="relative w-full">
                             <input
                                 name="password"
                                 type={showPass ? 'text' : 'password'}
@@ -131,22 +133,26 @@ const Register = () => {
                                 {showPass ? <FaEyeSlash /> : <FaEye />}
                             </span>
                         </div>
-                        {passError && (
-                            <p className="text-xs text-error">{passError}</p>
-                        )}
 
                         <button
                             type="submit"
-                            className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary mt-4">
-                            Register
+                            disabled={loading}
+                            className={`btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 hover:btn-secondary mt-4 w-full ${
+                                loading ? 'loading' : ''
+                            }`}>
+                            {loading ? 'Registering...' : 'Register'}
                         </button>
+
                         <button
+                            type="button"
                             onClick={handleGoogleLogin}
-                            className="btn btn-secondary btn-outline w-full">
+                            disabled={loading}
+                            className="btn btn-secondary btn-outline w-full mt-2">
                             <FcGoogle size={24} /> Login with Google
                         </button>
+
                         <p className="font-semibold text-center pt-5">
-                            Allready Have An Account ?{' '}
+                            Already have an account?{' '}
                             <Link className="text-secondary" to="/auth/login">
                                 Login
                             </Link>
@@ -154,6 +160,9 @@ const Register = () => {
                     </fieldset>
                 </form>
             </div>
+            <Helmet>
+                <title>Register | Toy Center</title>
+            </Helmet>
         </div>
     );
 };

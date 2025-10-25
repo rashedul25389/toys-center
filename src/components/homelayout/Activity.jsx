@@ -19,7 +19,6 @@ const Activity = () => {
                         </div>
                     </div>
 
-                    {/* Terms & Conditions */}
                     <div className="flex items-center gap-3 border-3 border-dashed border-amber-500 p-10 rounded-3xl max-xl:p-5">
                         <FaFileContract className="w-10 h-10 text-orange-500" />
                         <div>
@@ -29,7 +28,6 @@ const Activity = () => {
                         </div>
                     </div>
 
-                    {/* Privacy Policy */}
                     <div className="flex items-center gap-3 border-3 border-dashed border-amber-500 p-10 rounded-3xl max-xl:p-5">
                         <FaShieldAlt className="w-10 h-10 text-orange-500" />
                         <div>
@@ -39,7 +37,6 @@ const Activity = () => {
                         </div>
                     </div>
 
-                    {/* Returns Policy */}
                     <div className="flex items-center gap-3 border-3 border-dashed border-amber-500 p-10 rounded-3xl max-xl:p-5">
                         <MdOutlineLocalShipping className="w-10 h-10 text-orange-500" />
                         <div>

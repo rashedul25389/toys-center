@@ -15,7 +15,7 @@ const Slider = () => {
     return (
         <div className="bg-linear-to-b from-[#9ffef9] to-[#b49ef9] py-15 ">
             <div className="relative max-w-8/12 mx-auto overflow-hidden rounded-4xl">
-                {/* Overlay */}
+                {/****** Overlay *******/}
                 <div className="absolute inset-0 bg-black/10 backdrop-brightness-90 pointer-events-none z-10  rounded-4xl border-2 border-[#9ffef9] "></div>
                 <Swiper
                     slidesPerView={1}

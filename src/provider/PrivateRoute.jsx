@@ -11,11 +11,8 @@ const PrivateRoute = ({ children }) => {
         return <Loading />;
     }
 
-    if (user && user.email) {
-        return children;
-    }
-
-    return <Navigate state={location.pathname} to="/auth/login" />;
+    if (user && user.email) return children;
+    return <Navigate to="/auth/login" state={{ from: location }} replace />;
 };
 
 export default PrivateRoute;

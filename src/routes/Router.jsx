@@ -1,13 +1,15 @@
 import { createBrowserRouter } from 'react-router-dom';
 import HomeLayout from '../layouts/HomeLayout';
+import AuthLayout from '../layouts/AuthLayout';
 import Home from '../pages/Home';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
-import AuthLayout from '../layouts/AuthLayout';
 import Profile from '../pages/Profile';
 import PrivateRoute from '../provider/PrivateRoute';
 import ToyDetails from '../pages/ToysDetails';
 import ForgetPassword from '../components/ForgatePassword';
+import NotFound from '../pages/NotFound';
+import Loading from '../pages/Loading';
 
 const Router = createBrowserRouter([
     {
@@ -17,10 +19,12 @@ const Router = createBrowserRouter([
             {
                 index: true,
                 element: <Home />,
+
                 loader: () => fetch('/toys.json'),
+                hydrateFallbackElement: <Loading />,
             },
             {
-                path: '/toy/:toyId',
+                path: 'toy/:toyId',
                 element: (
                     <PrivateRoute>
                         <ToyDetails />
@@ -33,6 +37,7 @@ const Router = createBrowserRouter([
                         (toy) => toy.toyId === parseInt(params.toyId)
                     );
                 },
+                hydrateFallbackElement: <Loading />,
             },
             {
                 path: 'profile',
@@ -44,7 +49,6 @@ const Router = createBrowserRouter([
             },
         ],
     },
-
     {
         path: '/auth',
         element: <AuthLayout />,
@@ -54,6 +58,8 @@ const Router = createBrowserRouter([
             { path: 'forget-password', element: <ForgetPassword /> },
         ],
     },
+    // 404 route outside of HomeLayout so Navbar/Footer won't show
+    { path: '*', element: <NotFound /> },
 ]);
 
 export default Router;
