@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import HomeLayout from '../layouts/HomeLayout';
 import AuthLayout from '../layouts/AuthLayout';
+
 import Home from '../pages/Home';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
@@ -10,6 +11,12 @@ import ToyDetails from '../pages/ToysDetails';
 import ForgetPassword from '../components/ForgatePassword';
 import NotFound from '../pages/NotFound';
 import Loading from '../pages/Loading';
+
+// New Pages
+import AllItems from '../pages/AllItems';
+import About from '../pages/About';
+import Contact from '../pages/Contact';
+import Support from '../pages/Support';
 
 const Router = createBrowserRouter([
     {
@@ -23,12 +30,18 @@ const Router = createBrowserRouter([
                 hydrateFallbackElement: <Loading />,
             },
             {
+                path: 'all-items',
+                element: <AllItems />,
+                loader: () => fetch('/toys.json'),
+            },
+            { path: 'about', element: <About /> },
+            { path: 'contact', element: <Contact /> },
+            { path: 'support', element: <Support /> },
+
+            // Private Routes
+            {
                 path: 'toy/:toyId',
-                element: (
-                    <PrivateRoute>
-                        <ToyDetails />
-                    </PrivateRoute>
-                ),
+                element: <ToyDetails />,
                 loader: async ({ params }) => {
                     const res = await fetch('/toys.json');
                     const toys = await res.json();
@@ -48,6 +61,7 @@ const Router = createBrowserRouter([
             },
         ],
     },
+
     {
         path: '/auth',
         element: <AuthLayout />,
@@ -57,6 +71,7 @@ const Router = createBrowserRouter([
             { path: 'forget-password', element: <ForgetPassword /> },
         ],
     },
+
     { path: '*', element: <NotFound /> },
 ]);
 

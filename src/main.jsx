@@ -6,7 +6,7 @@ import Router from './routes/Router.jsx';
 import AuthProvider from './provider/AuthProvider.jsx';
 import { Toaster } from 'react-hot-toast';
 import { HelmetProvider } from 'react-helmet-async';
-import CartProvider from './provider/CartContext.jsx';
+import CartProvider from './provider/CartProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>

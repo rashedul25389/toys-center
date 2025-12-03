@@ -33,7 +33,10 @@ const Login = () => {
         try {
             await signIn(email, password);
             toast.success('🎉 Login successful!');
-            navigate(location.state?.from || '/', { replace: true, scroll: { top: 0 } });
+            navigate(location.state?.from || '/', {
+                replace: true,
+                scroll: { top: 0 },
+            });
         } catch (err) {
             console.error(err);
             setError(err.code);
@@ -50,7 +53,10 @@ const Login = () => {
         try {
             await googleLogin();
             toast.success('🎉 Login successful with Google!');
-            navigate(location.state?.from || '/', { replace: true, scroll: { top: 0 } });
+            navigate(location.state?.from || '/', {
+                replace: true,
+                scroll: { top: 0 },
+            });
         } catch (err) {
             console.error(err);
             setError(err.message);
@@ -64,9 +70,10 @@ const Login = () => {
         <div className="flex justify-center flex-1 items-center my-5">
             <Toaster position="top-center" reverseOrder={false} />
             <div className="card bg-base-100 w-full max-w-sm shadow-2xl p-5">
-                <h2 className="font-semibold text-2xl text-center">
+                <h2 className="font-semibold text-2xl text-center mb-4">
                     Login to your account
                 </h2>
+
                 <form onSubmit={handleLogin} className="card-body">
                     <label className="label">Email</label>
                     <input
@@ -77,22 +84,24 @@ const Login = () => {
                         required
                         disabled={loading}
                     />
+
                     <label className="label">Password</label>
                     <div className="relative">
                         <input
                             name="password"
                             type={showPass ? 'text' : 'password'}
-                            className="input w-full"
+                            className="input w-full pr-10"
                             placeholder="Password"
                             required
                             disabled={loading}
                         />
                         <span
                             onClick={() => setShowPass(!showPass)}
-                            className="absolute right-3 top-3 cursor-pointer text-gray-500 text-xl">
+                            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 text-lg">
                             {showPass ? <FaEyeSlash /> : <FaEye />}
                         </span>
                     </div>
+
                     <div className="mt-2">
                         <Link
                             to="/auth/forget-password"
@@ -102,7 +111,9 @@ const Login = () => {
                         </Link>
                     </div>
 
-                    {error && <p className="text-red-400 text-xs">{error}</p>}
+                    {error && (
+                        <p className="text-red-400 text-xs mt-1">{error}</p>
+                    )}
 
                     <button
                         type="submit"
@@ -115,7 +126,7 @@ const Login = () => {
                         type="button"
                         onClick={handleGoogleLogin}
                         disabled={loading}
-                        className="btn btn-secondary btn-outline mt-2 w-full">
+                        className="btn btn-secondary btn-outline mt-2 w-full flex items-center justify-center gap-2">
                         {loading ? (
                             'Please wait...'
                         ) : (
@@ -133,6 +144,7 @@ const Login = () => {
                     </p>
                 </form>
             </div>
+
             <Helmet>
                 <title>Login | Toy Center</title>
             </Helmet>

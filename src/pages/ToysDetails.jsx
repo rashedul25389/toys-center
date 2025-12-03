@@ -61,14 +61,14 @@ const ToyDetails = () => {
         <div className="relative">
             <Toaster position="top-center" reverseOrder={false} />
 
-            <div className="max-w-4xl mx-auto my-10 p-5 bg-linear-to-t from-[#9ffef9] to-[#b49ef9] rounded-2xl">
+            <div className="max-w-5xl mx-auto my-10 p-5 bg-linear-to-t from-[#9ffef9] to-[#b49ef9] rounded-2xl">
                 <div className="card lg:card-side bg-base-100 shadow-xl rounded-xl overflow-hidden">
                     <div className="flex justify-center items-center p-5">
                         <figure>
                             <img
                                 src={toy.pictureURL}
                                 alt={toy.toyName}
-                                className="object-left-top object-scale-down"
+                                className="object-left-top object-scale-down w-full"
                             />
                         </figure>
                     </div>

@@ -15,9 +15,7 @@ const UpdateToys = () => {
         e.preventDefault();
 
         if (!user) {
-            toast.error('❌ Please login first to subscribe!', {
-                duration: 3000,
-            });
+            toast.error('❌ Please login first to subscribe!');
             setTimeout(() => {
                 navigate('/auth/login', { state: { from: location.pathname } });
             }, 500);
@@ -29,9 +27,7 @@ const UpdateToys = () => {
         setTimeout(() => {
             setLoading(false);
             setEmail('');
-            toast.success('🎉 Successfully subscribed to toy updates!', {
-                duration: 3000,
-            });
+            toast.success('🎉 Successfully subscribed to toy updates!');
         }, 1200);
     };
 
@@ -39,51 +35,63 @@ const UpdateToys = () => {
         <div
             className="relative flex flex-col items-center justify-center min-h-screen bg-cover bg-center"
             style={{ backgroundImage: `url(${SliderSix})` }}>
-
+            {/* Toast */}
             <Toaster
                 position="top-center"
-                reverseOrder={false}
                 toastOptions={{
                     success: {
-                        style: { background: 'green', color: 'white' },
+                        style: { background: '#34d399', color: 'white' },
                     },
                     error: {
-                        style: { background: 'red', color: 'white' },
+                        style: { background: '#ef4444', color: 'white' },
                     },
                 }}
             />
 
+            {/* Dark overlay */}
+            <div className="absolute inset-0 bg-black/50"></div>
 
-            <div className="absolute inset-0 bg-black/40"></div>
-            <div className="relative w-full max-w-lg p-6 md:p-10 text-center rounded-lg shadow-2xl bg-black/80 z-10">
-                <h2 className="text-white text-xl md:text-2xl font-sans font-bold uppercase tracking-wider mb-6">
-                    SUBSCRIBE TO GET THE LATEST TOYS UPDATES
+            {/* Main Card */}
+            <div
+                className="relative w-full max-w-lg p-8 md:p-10 text-center rounded-2xl 
+                shadow-xl bg-white/10 backdrop-blur-xl border border-white/20 z-10">
+                <h2 className="text-white text-2xl md:text-3xl font-bold tracking-wide mb-6">
+                    SUBSCRIBE FOR TOY UPDATES
                 </h2>
+
+                <p className="text-gray-200 mb-6 text-sm md:text-base">
+                    Stay updated with the latest toys, offers & exclusive deals.
+                </p>
 
                 <form
                     onSubmit={handleSubmit}
                     className="flex flex-col items-center space-y-4">
                     <input
                         type="email"
-                        placeholder="Email Address"
+                        placeholder="Enter your email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         disabled={loading}
-                        className="w-full max-w-sm h-12 px-4 py-2 text-white bg-gray-900 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 placeholder-gray-400 text-base disabled:opacity-50"
+                        className="w-full max-w-sm h-12 px-4 text-white bg-black/40 
+                        border border-white/20 rounded-md focus:outline-none 
+                        focus:ring-2 focus:ring-[#b49ef9] placeholder-gray-300 
+                        text-base disabled:opacity-50"
                     />
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className={`w-full max-w-sm h-12 text-white font-semibold rounded-md transition shadow-lg transform hover:scale-[1.01]
-                            ${
-                                loading
-                                    ? 'bg-gray-500 cursor-not-allowed'
-                                    : 'bg-orange-500 hover:bg-orange-600'
-                            }
-                        `}>
-                        {loading ? 'Subscribing...' : 'Submit'}
+                        className={`w-full max-w-sm h-12 text-black font-semibold 
+                        rounded-md transition shadow-lg 
+                        bg-linear-to-b from-[#9ffef9] to-[#b49ef9]
+                        hover:opacity-90 hover:scale-[1.02] active:scale-95
+                        ${
+                            loading
+                                ? 'opacity-50 cursor-not-allowed'
+                                : 'cursor-pointer'
+                        }`}>
+                        {loading ? 'Subscribing...' : 'Subscribe'}
                     </button>
                 </form>
             </div>

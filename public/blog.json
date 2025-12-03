@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "title": "Top 10 Toys for Kids in 2025",
+        "excerpt": "Discover the most popular and fun toys for kids this year...",
+        "imageURL": "/assets/blog1.jpg"
+    },
+    {
+        "id": 2,
+        "title": "Safety Tips for Buying Toys Online",
+        "excerpt": "Learn how to choose safe and high-quality toys for your children...",
+        "imageURL": "/assets/blog2.jpg"
+    },
+    {
+        "id": 3,
+        "title": "Educational Toys That Boost Creativity",
+        "excerpt": "Toys that help kids learn while having fun. Check out our list...",
+        "imageURL": "/assets/blog3.jpg"
+    }
+]

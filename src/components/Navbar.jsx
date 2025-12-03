@@ -4,8 +4,8 @@ import UserIcon from '../assets/user.png';
 import Logo from '../assets/kids-logo-o.png';
 import { AuthContext } from '../provider/AuthContext';
 import toast, { Toaster } from 'react-hot-toast';
-import { CartContext } from '../provider/CartContext';
 import { FaShoppingCart } from 'react-icons/fa';
+import CartContext from '../provider/CartContext';
 
 const Navbar = () => {
     const { user, loading, logOut } = useContext(AuthContext);
@@ -24,9 +24,12 @@ const Navbar = () => {
     return (
         <div>
             <Toaster position="top-center" reverseOrder={false} />
+
             <div className="bg-base-100 shadow-sm shadow-[#9f62f2] sticky top-0 z-50 h-fit">
                 <div className="navbar max-w-7xl mx-auto px-4">
+                    {/* LEFT */}
                     <div className="navbar-start">
+                        {/* MOBILE DROPDOWN */}
                         <div className="dropdown">
                             <div
                                 tabIndex={0}
@@ -46,18 +49,37 @@ const Navbar = () => {
                                     />
                                 </svg>
                             </div>
+
                             <ul
                                 tabIndex={-1}
-                                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow gap-5">
+                                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow gap-3">
                                 <li>
                                     <NavLink to="/">Home</NavLink>
                                 </li>
                                 <li>
-                                    <NavLink to="/profile">My Profile</NavLink>
+                                    <NavLink to="/all-items">All Items</NavLink>
                                 </li>
+                                <li>
+                                    <NavLink to="/about">About Us</NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to="/contact">Contact</NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to="/support">Support</NavLink>
+                                </li>
+
+                                {user && (
+                                    <li>
+                                        <NavLink to="/profile">
+                                            My Profile
+                                        </NavLink>
+                                    </li>
+                                )}
                             </ul>
                         </div>
 
+                        {/* LOGO */}
                         <div className="max-w-[120px]">
                             <NavLink to="/">
                                 <img src={Logo} alt="Toy Center" />
@@ -65,18 +87,36 @@ const Navbar = () => {
                         </div>
                     </div>
 
+                    {/* MIDDLE (DESKTOP MENU) */}
                     <div className="navbar-center hidden lg:flex">
                         <ul className="menu menu-horizontal gap-4">
                             <li>
                                 <NavLink to="/">Home</NavLink>
                             </li>
                             <li>
-                                <NavLink to="/profile">My Profile</NavLink>
+                                <NavLink to="/all-items">All Items</NavLink>
                             </li>
+                            <li>
+                                <NavLink to="/about">About Us</NavLink>
+                            </li>
+                            <li>
+                                <NavLink to="/contact">Contact</NavLink>
+                            </li>
+                            <li>
+                                <NavLink to="/support">Support</NavLink>
+                            </li>
+
+                            {user && (
+                                <li>
+                                    <NavLink to="/profile">My Profile</NavLink>
+                                </li>
+                            )}
                         </ul>
                     </div>
 
+                    {/* RIGHT */}
                     <div className="navbar-end flex items-center gap-4">
+                        {/* CART */}
                         {cartCount > 0 && (
                             <div className="relative">
                                 <FaShoppingCart className="text-2xl" />
@@ -86,6 +126,7 @@ const Navbar = () => {
                             </div>
                         )}
 
+                        {/* USER ICON */}
                         {user && !loading && (
                             <div
                                 className="tooltip tooltip-bottom"
@@ -98,20 +139,28 @@ const Navbar = () => {
                             </div>
                         )}
 
+                        {/* AUTH BUTTONS */}
                         {loading ? (
-                            <span className="px-6 py-2">Loading...</span>
+                            <span className="w-6 h-6 border-4 border-transparent border-t-[#9ffef9] border-b-[#b49ef9] rounded-full animate-spin"></span>
                         ) : user ? (
                             <button
                                 onClick={handleLogOut}
-                                className="btn px-6 bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 transition-transform duration-300 hover:btn-secondary">
+                                className="btn px-6 bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-[#2d00b5] border-0 hover:btn-secondary">
                                 LogOut
                             </button>
                         ) : (
-                            <Link
-                                to="/auth/login"
-                                className="btn bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-black border-0 transition-transform duration-300 hover:btn-secondary px-6">
-                                Login
-                            </Link>
+                            <>
+                                <Link
+                                    to="/auth/login"
+                                    className="btn px-6 bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-[#2d00b5] border-0 hover:btn-secondary">
+                                    Login
+                                </Link>
+                                <Link
+                                    to="/auth/register"
+                                    className="btn px-6 bg-linear-to-b from-[#9ffef9] to-[#b49ef9] text-[#2d00b5] border-0 hover:btn-secondary">
+                                    Register
+                                </Link>
+                            </>
                         )}
                     </div>
                 </div>

@@ -11,7 +11,7 @@ const PopularToys = () => {
     try {
         toysToShow = showAll
             ? allToys
-            : allToys.sort((a, b) => b.rating - a.rating).slice(0, 6);
+            : allToys.sort((a, b) => b.rating - a.rating).slice(0, 8);
     } catch (error) {
         console.log(error);
         toast.error('Failed to load toys data!');
@@ -23,11 +23,11 @@ const PopularToys = () => {
     };
 
     return (
-        <div className="max-w-7xl mx-auto my-20">
-            <h2 className="text-4xl font-bold mb-6 text-center">
+        <div className="max-w-7xl mx-auto my-20 px-5">
+            <h2 className="text-4xl font-bold mb-6 text-center text-purple-600">
                 {showAll ? 'All Toys' : 'Popular Toys'}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                 {toysToShow.map((toys) => (
                     <ToysCard key={toys.toyId} toys={toys}></ToysCard>
                 ))}

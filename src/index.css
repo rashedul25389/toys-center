@@ -17,10 +17,18 @@
     display: block;
     font-weight: 600;
     border-radius: 50px;
+    color: #2d00b5;
+    transition: background-position 0.7s ease, color 0.7s ease;
+}
+
+.menu a:hover {
+    background: linear-gradient(to bottom, #9ffef9, #b49ef9);
+    transition: background 1s ease;
+    color: #2d00b5;
 }
 .menu a.active {
-    background: linear-gradient(to bottom, #b49ef9, #9f62f2);
-    color: white;
+    background: linear-gradient(to bottom, #9ffef9, #b49ef9);
+    color: #2d00b5;
 }
 html,
 body,
