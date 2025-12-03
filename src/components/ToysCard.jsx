@@ -61,7 +61,7 @@ const ToysCard = ({ toys }) => {
                         </button>
                     </NavLink>
                 </div>
-            </div>
+            </div>  
         </div>
     );
 };

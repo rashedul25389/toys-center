@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import userIcon from '../assets/user.png';
+import UserIcon from '../assets/user.png';
 import Logo from '../assets/kids-logo-o.png';
 import { AuthContext } from '../provider/AuthContext';
 import toast, { Toaster } from 'react-hot-toast';
@@ -92,7 +92,7 @@ const Navbar = () => {
                                 data-tip={user.displayName || 'User'}>
                                 <img
                                     className="w-12 h-12 rounded-full border"
-                                    src={user?.photoURL || userIcon}
+                                    src={user?.photoURL || UserIcon}
                                     alt="user"
                                 />
                             </div>

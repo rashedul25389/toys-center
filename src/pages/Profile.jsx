@@ -2,6 +2,7 @@ import React, { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../provider/AuthContext';
 import toast, { Toaster } from 'react-hot-toast';
 import { Helmet } from 'react-helmet-async';
+import UserIcon from '../assets/user.png';
 
 const Profile = () => {
     const { user, updateUser } = useContext(AuthContext);
@@ -37,7 +38,7 @@ const Profile = () => {
             <h2 className="text-2xl font-semibold mb-6">My Profile</h2>
             <div className="flex items-center gap-6 mb-6">
                 <img
-                    src={user.photoURL || '/default-user.png'}
+                    src={user.photoURL || UserIcon}
                     alt={user.displayName || 'User'}
                     className="w-24 h-24 rounded-full border"
                 />

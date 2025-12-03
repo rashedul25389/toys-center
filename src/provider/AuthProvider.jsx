@@ -42,7 +42,7 @@ const AuthProvider = ({ children }) => {
             } else {
                 console.error('Google login error:', error);
             }
-            return null; // Cancel হলে user state আগের মতো থাকবে
+            return null;
         } finally {
             setLoading(false);
         }

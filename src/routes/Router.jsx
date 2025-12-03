@@ -19,7 +19,6 @@ const Router = createBrowserRouter([
             {
                 index: true,
                 element: <Home />,
-
                 loader: () => fetch('/toys.json'),
                 hydrateFallbackElement: <Loading />,
             },
@@ -58,7 +57,6 @@ const Router = createBrowserRouter([
             { path: 'forget-password', element: <ForgetPassword /> },
         ],
     },
-    // 404 route outside of HomeLayout so Navbar/Footer won't show
     { path: '*', element: <NotFound /> },
 ]);
 
